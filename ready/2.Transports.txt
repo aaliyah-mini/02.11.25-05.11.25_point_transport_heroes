@@ -1,0 +1,86 @@
+// Задача 2
+// 2) Напишите перечисление (enum) видов транспорта и через интерфейс IMoveble посмотрите какой тип выбран у класса Transport и напишите Console.Writeln с сообщениями. Велосипед едет и т.п.
+
+
+using System;
+
+enum TransportEnum
+{
+    car,
+    bike,
+    bus,
+    bicycle
+}
+
+public interface IMoveable
+{
+    void Move();
+}
+
+class Transport : IMoveable // папка Models
+{
+    TransportEnum Type;
+
+    public Transport(TransportEnum type)
+    {
+        Type = type;
+    }
+
+    public void Move()
+    {
+        switch (Type)
+        {
+            case TransportEnum.car:
+                Console.WriteLine("Car is moving!");
+                break;
+            case TransportEnum.bike:
+                Console.WriteLine("Bike is moving!");
+                break;
+            case TransportEnum.bus:
+                Console.WriteLine("Bus is moving!");
+                break;
+            case TransportEnum.bicycle:
+                Console.WriteLine("Bicycle is moving!");
+                break;
+
+            default:
+                Console.WriteLine("That transport don't exist!");
+                break;
+        }
+
+
+    }
+
+
+}
+
+
+
+
+public class Program
+{
+    public static void Main()
+    {
+        Transport carNew = new Transport(TransportEnum.car);
+        Transport bikeNew = new Transport(TransportEnum.bike);
+        Transport busNew = new Transport(TransportEnum.bus);
+        Transport bicycleNew = new Transport(TransportEnum.bicycle);
+
+        Console.WriteLine("=================");
+        Console.WriteLine("Transport moving:");
+        Console.WriteLine("=================");
+
+        IMoveable iCar = carNew;
+        iCar.Move();
+
+        IMoveable iBike = bikeNew;
+        iBike.Move();
+
+        IMoveable iBus = busNew;
+        iBus.Move();
+
+        IMoveable iBicycle = bicycleNew;
+        iBicycle.Move();
+
+    }
+}

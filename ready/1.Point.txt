@@ -1,0 +1,53 @@
+// Задача 1
+// 1) Напишите структуру Точки, у которой можно будет смотреть инфу и просчитывать расстояние между двумя точками и выводить его (разница по оси X и Y) 
+
+using System;
+
+
+struct Point
+{
+    public int X, Y;
+
+    public Point(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public void Print()
+    {
+        Console.WriteLine($"Коордитнаты точки: [X = {X}; Y = {Y}]");
+    }
+
+
+
+    public static void dfference(Point one, Point two)
+    {
+        int x_rachet = one.X - two.X;
+        int y_tachet = one.Y - two.Y;
+
+        Console.WriteLine($"Разница между 2-мя точками по оси X: {x_rachet}");
+        Console.WriteLine($"Разница между 2-мя точками по оси Y: {y_tachet}");
+    }
+
+}
+
+
+
+
+
+
+class Program // Файл файл Program.cs - или тот откуда мы все вызываем
+{
+    static void Main()
+    {
+        Point p1 = new Point(5, 3);
+        Point p2 = new Point(2, 3);
+
+        p1.Print();
+        p2.Print();
+
+        Point.dfference(p1, p2);
+
+    }
+}

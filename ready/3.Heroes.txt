@@ -1,0 +1,96 @@
+// Задача 3
+// 3) Создайте класс ClassOfHero, который в зависимости от выбранного перечисления (enum), говорит шаблонные фразы "Я представитель N класса и я атакую ...(меч, лук и т.п.)"
+
+using System;
+
+enum HeroEnum
+{
+    archer,    // лучник
+    defender,  // защитник
+    soldier,   // солдат
+    commander, // полководец
+    king  // король
+}
+
+public interface IMoveable
+{
+    void Print();
+}
+
+class Hero : IMoveable // папка Models
+{
+    HeroEnum Position;
+
+    public Hero(HeroEnum position)
+    {
+        Position = position;
+    }
+
+
+    public string Weapon()
+    {
+        switch (Position)
+        {
+            case HeroEnum.archer:
+                return "bow";
+            case HeroEnum.defender:
+                return "shield";
+            case HeroEnum.soldier:
+                return "pistol";
+            case HeroEnum.commander:
+                return "bazooka";
+            case HeroEnum.king:
+                return "command/order";
+
+            default:
+                return "That hero don't exist!";
+        }
+
+
+    }
+
+
+    public void Print()
+    {
+        string heroVeapon = Weapon();
+        Console.WriteLine($"I am hero - {Position} and I use {heroVeapon}");
+    }
+
+}
+
+
+
+
+public class Program
+{
+    public static void Main()
+    {
+        Hero archerNew = new Hero(HeroEnum.archer);
+        Hero defenderNew = new Hero(HeroEnum.defender);
+        Hero soldierNew = new Hero(HeroEnum.soldier);
+        Hero commanderNew = new Hero(HeroEnum.commander);
+        Hero kingNew = new Hero(HeroEnum.king);
+
+
+
+        Console.WriteLine("==================");
+        Console.WriteLine("----- HEROES -----");
+        Console.WriteLine("==================");
+
+        IMoveable iArcher = archerNew;
+        iArcher.Print();
+
+        IMoveable iDefender = defenderNew;
+        iDefender.Print();
+
+        IMoveable iSoldier = soldierNew;
+        iSoldier.Print();
+
+        IMoveable iCommander = commanderNew;
+        iCommander.Print();
+
+        IMoveable iKing = kingNew;
+        iKing.Print();
+
+    }
+}
